@@ -10,7 +10,7 @@ void Habit::desc(std::string const& new_desc) { desc_ = new_desc; }
 
 void Habit::goal(Goal goal) { goal_ = goal; }
 
-void Habit::dates(std::vector<std::chrono::year_month_day const& new_dates) { dates(new_dates); }
+void Habit::dates(std::vector<std::chrono::year_month_day> const& new_dates) { dates(new_dates); }
 
 Habit Habit::read_habit_from_database(int habit_id, SQLite::Database& db) {
   try {
