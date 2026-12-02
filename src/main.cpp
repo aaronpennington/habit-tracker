@@ -54,7 +54,7 @@ void drop_tables(SQLite::Database& db) {
     db.exec("DROP TABLE IF EXISTS habits");
     std::cout << "Dropped 'habits' table" << std::endl;
   } catch (std::exception& e) {
-    std::cout << "drop_talbes exception: " << e.what() << std::endl;
+    std::cout << "drop_tables exception: " << e.what() << std::endl;
   }
 }
 
@@ -80,6 +80,7 @@ void create_db_tables(SQLite::Database& db) {
         "   goal_id INTEGER,"
         "   name TEXT,"
         "   desc TEXT,"
+        "   dates TEXT,"
         "   FOREIGN KEY(goal_id) REFERENCES goals(id)"
         ");";
 
