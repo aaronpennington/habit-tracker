@@ -100,3 +100,32 @@ std::vector<Habit> Habit::read_all_habits_from_database(SQLite::Database& db) {
 
   return habits;
 }
+
+std::vector<std::chrono::year_month_day> Habit::read_dates_from_database(SQLite::Database& db) {
+  std::vector<std::chrono::year_month_day> dates;
+
+  try {
+    SQLite::Statement query(db, "SELECT habit_date FROM habit_dates WHERE habit_id = (?)");
+    query.bind(1, this->id());
+
+    while (query.executeStep()) {
+      // Convert string to std::chrono::year_month_day
+      auto date_str = query.getColumn(0);
+      std::istringstream iss{date_str};
+
+      std::chrono::year_month_day ymd{};
+      iss >> std::chrono::parse("%F", ymd);
+
+      // Push date to vector
+      if (!iss.fail() && ymd.ok()) {
+        dates.push_back(ymd);
+      } else {
+        std::cerr << "Invalid date string while reading from database.\n";
+      }
+    }
+  } catch (std::exception& e) {
+    std::cerr << "SQLiteCpp exception: " << e.what() << "\n";
+  }
+
+  return dates;
+}
