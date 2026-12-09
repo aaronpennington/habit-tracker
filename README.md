@@ -4,7 +4,7 @@ Command line habit tracking application
 ## Build Prerequisites
 - CMake 3.15+
 
-- gcc 13.3+
+- gcc 14.2+
 
 - clang-format 18.1 (required for 'format' build target)
 
