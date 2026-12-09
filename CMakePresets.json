@@ -2,7 +2,7 @@
   "version": 3,
   "configurePresets": [
     {
-      "name": "gcc-14",
+      "name": "gcc-dev",
       "displayName": "GCC 14",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": {

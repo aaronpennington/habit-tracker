@@ -12,7 +12,7 @@ Command line habit tracking application
 ```code
 mkdir build
 cd build
-cmake ..
+cmake .. --preset gcc-dev
 cmake --build .
 ```
 
