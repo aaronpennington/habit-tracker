@@ -1,9 +1,9 @@
 #pragma once
 #include <SQLiteCpp/SQLiteCpp.h>
 
+#include <chrono>
 #include <string>
 #include <vector>
-#include <chrono>
 
 #include "goal.h"
 

@@ -10,7 +10,9 @@ void Habit::desc(std::string const& new_desc) { desc_ = new_desc; }
 
 void Habit::goal(Goal goal) { goal_ = goal; }
 
-void Habit::dates(std::vector<std::chrono::year_month_day> const& new_dates) { dates_ = std::move(new_dates); }
+void Habit::dates(std::vector<std::chrono::year_month_day> const& new_dates) {
+  dates_ = std::move(new_dates);
+}
 
 Habit Habit::read_habit_from_database(int habit_id, SQLite::Database& db) {
   try {
@@ -47,7 +49,8 @@ int Habit::write_dates_to_database(SQLite::Database& db) {
 
       rows += query.exec();
     }
-    std::cout << "Inserted " << rows << " row(s) into habit_dates table." << std::endl;
+    std::cout << "Inserted " << rows << " row(s) into habit_dates table."
+              << std::endl;
     return rows;
   } catch (std::exception& e) {
     std::cerr << "SQLiteCpp exception: " << e.what() << std::endl;
@@ -66,7 +69,8 @@ int Habit::write_habit_to_database(SQLite::Database& db) {
     query.bind(4, this->goal().id());
 
     auto rows = query.exec();
-    std::cout << "Inserted " << rows << " row(s) into habits table." << std::endl;
+    std::cout << "Inserted " << rows << " row(s) into habits table."
+              << std::endl;
 
     rows += write_dates_to_database(db);
 
@@ -101,11 +105,13 @@ std::vector<Habit> Habit::read_all_habits_from_database(SQLite::Database& db) {
   return habits;
 }
 
-std::vector<std::chrono::year_month_day> Habit::read_dates_from_database(SQLite::Database& db) {
+std::vector<std::chrono::year_month_day> Habit::read_dates_from_database(
+    SQLite::Database& db) {
   std::vector<std::chrono::year_month_day> dates;
 
   try {
-    SQLite::Statement query(db, "SELECT habit_date FROM habit_dates WHERE habit_id = (?)");
+    SQLite::Statement query(
+        db, "SELECT habit_date FROM habit_dates WHERE habit_id = (?)");
     query.bind(1, this->id());
 
     while (query.executeStep()) {
