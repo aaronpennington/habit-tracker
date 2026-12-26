@@ -40,7 +40,7 @@ int main() {
             << new_habit.goal().name() << "' with id " << new_habit.goal().id()
             << std::endl;
 
-  habit_tracker::create_tui();
+  habit_tracker::create_tui(db);
 
   return 0;
 }

@@ -1,13 +1,16 @@
 #include "tui.h"
+#include "goal.h"
+#include "habit.h"
 
 using namespace ftxui;
 
-void habit_tracker::create_tui() {
+void habit_tracker::create_tui(SQLite::Database& db) {
+  auto goal = Goal::read_all_goals_from_db(db).at(0);
   auto document = vbox({
       hbox({
-          text("one") | border,
-          text("two") | border | flex,
-          text("three") | border | flex,
+          text(goal.name()) | border | flex,
+          // text("two") | border | flex,
+          // text("three") | border | flex,
       }),
 
       gauge(0.25) | color(Color::Red),
