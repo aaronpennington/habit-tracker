@@ -2,12 +2,21 @@
   "version": 3,
   "configurePresets": [
     {
-      "name": "gcc-dev",
+      "name": "gcc-14-dev",
       "displayName": "GCC 14",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
         "CMAKE_C_COMPILER": "gcc-14",
         "CMAKE_CXX_COMPILER": "g++-14"
+      }
+    },
+    {
+      "name": "gcc-dev",
+      "displayName": "GCC 15",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc-15",
+        "CMAKE_CXX_COMPILER": "g++-15"
       }
     }
   ]
