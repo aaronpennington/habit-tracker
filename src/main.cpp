@@ -13,6 +13,12 @@ int main() {
   goal.id(1);
   goal.name("test goal");
   goal.desc("test goal desc");
+
+  Goal goal2;
+  goal2.id(2);
+  goal2.name("next goal");
+  goal2.desc("this is a goal description");
+
   Habit habit;
   habit.id(777);
   habit.name("My habit!");
@@ -31,6 +37,8 @@ int main() {
   Goal new_goal = goal.read_goal_from_db(1, db);
   std::cout << new_goal.id() << " " << new_goal.name() << " / "
             << new_goal.desc() << std::endl;
+
+  goal2.write_goal_to_db(db);
 
   // Write and read from habits table
   habit.write_habit_to_database(db);
