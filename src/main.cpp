@@ -21,9 +21,21 @@ int main() {
 
   Habit habit;
   habit.id(777);
-  habit.name("My habit!");
-  habit.desc("This habit is very important.");
+  habit.name("Habit 1");
+  habit.desc("Habit description 1");
   habit.goal(goal);
+
+  Habit habit2;
+  habit2.id(2);
+  habit2.name("Habit 2");
+  habit2.desc("Habit description 2");
+  habit2.goal(goal);
+
+  Habit habit3;
+  habit3.id(3);
+  habit3.name("Habit 3");
+  habit3.desc("Habit description 3");
+  habit3.goal(goal2);
 
   // Open db file
   std::string filename = "test.db";
@@ -32,21 +44,14 @@ int main() {
   tables::drop_tables(db);
   tables::create_db_tables(db);
 
-  // Write and read from goals table
+  // Write to goals table
   goal.write_goal_to_db(db);
-  Goal new_goal = goal.read_goal_from_db(1, db);
-  std::cout << new_goal.id() << " " << new_goal.name() << " / "
-            << new_goal.desc() << std::endl;
-
   goal2.write_goal_to_db(db);
 
-  // Write and read from habits table
+  // Write to habits table
   habit.write_habit_to_database(db);
-  Habit new_habit = habit.read_habit_from_database(habit.id(), db);
-  std::cout << new_habit.id() << " " << new_habit.name() << " / "
-            << new_habit.desc() << " || Belongs to goal named '"
-            << new_habit.goal().name() << "' with id " << new_habit.goal().id()
-            << std::endl;
+  habit2.write_habit_to_database(db);
+  habit3.write_habit_to_database(db);
 
   habit_tracker::create_tui(db);
 

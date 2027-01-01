@@ -37,7 +37,7 @@ Habit Habit::read_habit_from_database(int habit_id, SQLite::Database& db) {
   }
 }
 
-std::vector<Habit> read_goal_habits_from_database(int goal_id, SQLite::Database& db) {
+std::vector<Habit> Habit::read_goal_habits_from_database(int goal_id, SQLite::Database& db) {
   std::vector<Habit> habits;
 
   try {

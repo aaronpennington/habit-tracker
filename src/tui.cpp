@@ -1,6 +1,7 @@
 #include <memory>
 #include <utility>
 #include <vector>
+#include <iostream>
 
 #include "ftxui/component/app.hpp"
 #include "ftxui/component/captured_mouse.hpp"
@@ -35,19 +36,20 @@ void habit_tracker::create_tui(SQLite::Database& db) {
   Components goal_elements;
   for (auto g : goals) {
     auto habits = Habit::read_goal_habits_from_database(g.id(), db);
-    Elements habit_items;
-    for (auto h : habits) {
-      habit_items.push_back(text(h.name()));
-    }
+    auto text_child = Renderer([&] {
+      Elements line_elements;
+      for (const auto& line : habits) {
+        line_elements.push_back(text(line.name()));
+      }
 
-    auto habit_children = Renderer([&] {
-        return hbox({
-            text(" "),
-            vbox({std::move(habit_items)})
-        });
+      return hbox({
+          text("  "),  // Left indentation
+          vbox(std::move(line_elements)),
+      });
     });
 
-    auto g_element = Collapsible(g.name(), Inner({habit_children}));
+
+    auto g_element = Collapsible(g.name(), text_child);
     goal_elements.push_back(g_element);
   }
 
