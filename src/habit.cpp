@@ -37,6 +37,31 @@ Habit Habit::read_habit_from_database(int habit_id, SQLite::Database& db) {
   }
 }
 
+std::vector<Habit> read_goal_habits_from_database(int goal_id, SQLite::Database& db) {
+  std::vector<Habit> habits;
+
+  try {
+    SQLite::Statement query(db, "SELECT id, name, desc, goal_id FROM habits WHERE goal_id = (?)");
+    query.bind(1, goal_id);
+    while (query.executeStep()) {
+      Habit h;
+      h.id(query.getColumn(0));
+      h.name(query.getColumn(1));
+      h.desc(query.getColumn(2));
+
+      // TODO: probably don't need to do another db read here...
+      // auto g = Goal::read_goal_from_db(query.getColumn(3), db);
+      // h.goal(g);
+
+      habits.push_back(h);
+    }
+  } catch (std::exception& e) {
+    std::cerr << "SQLiteCpp exception: " << e.what() << "\n";
+  }
+
+  return habits;
+}
+
 int Habit::write_dates_to_database(SQLite::Database& db) {
   try {
     auto rows = 0;

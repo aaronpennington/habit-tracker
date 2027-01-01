@@ -35,7 +35,9 @@ class Habit {
   void goal(Goal goal);
 
   // Access database
+  // TODO: Create typename for std::vector<Habit>
   static Habit read_habit_from_database(int habit_id, SQLite::Database& db);
+  static std::vector<Habit> read_goal_habits_from_database(int goal_id, SQLite::Database& db);
   static std::vector<Habit> read_all_habits_from_database(SQLite::Database& db);
   int write_habit_to_database(SQLite::Database& db);
 
